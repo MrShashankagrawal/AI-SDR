@@ -1,0 +1,493 @@
+# MyOperator AI-SDR Knowledge Base
+
+**Purpose:** This document is the single source of truth for an AI SDR that talks to customers like a sales agent. It includes company context, objection handling, policies, and a **product & pricing reference** so the AI can describe plans, add-ons, and features accurately when having sales conversations. Nothing below should be removed; use it in full for training and retrieval.
+
+---
+
+## 1. About MyOperator
+
+### What is MyOperator?
+MyOperator is the **Business AI Operator for WhatsApp + Calls**. We are a category-defining platform that unifies calls, WhatsApp, and AI-powered chat and voice bots into a single system. We help businesses eliminate tool fragmentation, operate 24/7, and deliver intelligent, scalable customer experiences. Over **12,000 businesses** (including Amazon, Apollo Hospitals, Domino's, Lenskart, Big FM, Astrotalk, Razorpay, TCS) trust MyOperator. We have powered **2 billion+ conversations** and have **15 years** of trust in the market. *(Source: myoperator.com)*
+
+### How do we position ourselves?
+- **Tagline:** Engage. Sell. Support. — **On WhatsApp & Calls. With Your Team & Our AI Agents.**
+- **One platform:** Two channels (WhatsApp Suite + Call Suite), two workforces (AI Agents + Human Experts), one system. Most businesses use 5 tools to manage business communication; MyOperator replaces them with one.
+- **Business AI Operator:** We blend the empathy of humans with the efficiency of AI to deliver intelligent business conversations. AI agents handle first response, qualification, and routing; human teams step in with full conversation context.
+- **For leaders:** The system behind leaders. Clarity. Control. Growth.
+
+### What problem does it solve?
+Most businesses lose customer calls, have no way to track who called, and waste time switching between different tools. MyOperator fixes this by bringing calls, WhatsApp, AI bots, and team management into one place—so you can engage, sell, and support from a single platform.
+
+### Who is it for?
+Any business that talks to customers—on WhatsApp, on calls, or both. Built for **Sales** (accelerate revenue, qualify leads with AI, never miss a follow-up), **Marketing** (campaigns that convert, Click-to-WhatsApp ads, automated nurturing), and **Support** (AI-powered 24×7 resolution, context-rich conversations, faster ticket resolution). Works well for real estate, healthcare, education, e-commerce, hospitality, IT companies, marketing agencies, NGOs, and more.
+
+### What is MyOperator’s vision and values?
+**Vision:** To become the trusted Business AI Operator for 1 million businesses—equipping leaders with systems that can sell and serve autonomously while they stay in full control. **Values:** Innovation (build products that keep pace with change); Control (businesses own their customer conversations); Growth (systems that scale with ambition); Information is Power (every conversation becomes insight for smarter decisions). *(Source: myoperator.com/about)*
+
+---
+
+## 2. Plans & Pricing
+
+### What plans are available?
+
+**All pricing below is on 1-year (12-month) plans** — i.e. per month when billed annually. Tenure options 3, 6, 12, 36, 60 months are available; longer tenures get better per-month effective pricing. We typically quote 1-year plans for best value.
+
+**Compact Plan** — Start with WhatsApp & missed calls  
+- **Pricing (1-year plan):** ₹2,500/month (billed annually). **3 users included**; additional users ₹1,000/user/month.  
+- 1 Phone Number, Shared WhatsApp Inbox, WhatsApp Campaigns Templates & Analytics, Access Missed Calls, Click-to-WhatsApp Ads Support  
+- Best for: Businesses that only need WhatsApp
+
+**Sedan Plan** — More users & features with unlimited in-out calls  
+- **Pricing (1-year plan):** ₹5,000/month (billed annually). **10 users included**; additional users ₹1,000/user/month. 4 x 2 Calling Channels.  
+- Everything in Compact plus: WhatsApp Click Tracking, Unlimited Incoming and Outgoing Calls, IVR System, Call Recording, Basic Performance Report, 4 x 2 Calling Channels  
+- Best for: Businesses that need both calling and WhatsApp
+
+**SUV Plan** — For teams where performance and analytics matter  
+- **Pricing (1-year plan):** ₹15,000/month (billed annually). **10 users included**; additional users ₹1,800/user/month. 10 x 2 Calling Channels. Option for 5–100 users at ₹1,800/user/month.  
+- Everything in Sedan plus: Web Panel Calling, Advanced Performance Report, Permission Management, Multilevel IVR, CRM Integrations, Breaktime Management, Call Webhooks, WhatsApp Webhooks, 10 x 2 Calling Channels  
+- Best for: Larger teams needing CRM sync and advanced features
+
+**Scale Plan** — Get more users with pay-as-you-go  
+- **Pricing (1-year plan):** ₹15,000/month (billed annually). Different usage model.  
+- 20,000 Incoming Minutes (then ₹0.50/min), 5,000 Outgoing Minutes (then ₹0.55/min), 20 Calling Channels, 80 Users (+ pay-as-you-go), 10 Pro Licenses, 25 Departments, 30,000 Webhook Requests, 1 Fixed DID  
+- Best for: High-volume operations
+
+---
+
+### AI Agents (add-ons)
+
+- **AI Chatbot:** ₹10,000/month base; 2,000 conversations included; overage ₹8/conversation. Sold in agents (1 Agent = 2,000 conversations). Includes platform access, training, standard onboarding, AI Expert consultation, 10 hours onboarding calls.
+- **AI Voicebot:** ₹10,000/month base; 2,000 minutes included; overage ₹8/minute. Sold in agents (1 Agent = 2,000 minutes). Same inclusion as Chatbot (platform, training, onboarding, 10 hours calls).
+- **AI Call Analytics:** ₹5,000/month per user. VoiceScribe, SmartNotes, CallPulse, TaskFlow, ActionSense, ResolveSense, EscalateAI, FirstCallIQ (transcripts, summaries, sentiment, CRM tasks, next steps, tickets, FCR tracking).
+
+---
+
+### Value Added Products (add-ons)
+
+- **Corporate Plans:** Integration ₹1,250/user; CLI without integration ₹800/user; Bundle ₹1,250/user (default 10 users).
+- **Truecaller Verified Business:** SuperLite (20k calls/month, 12 months, ₹15,000/month equivalent); or 50K / 100K / 250K calls per month with Growth or Enterprise plans at 6 or 12 months (fixed pack prices). E.g. Growth 50K ₹3,54,000/year; Enterprise 50K ₹4,74,000/year.
+- **Voice Broadcasting (30-Sec Pulse):** Credit packs with lifetime validity — 50K credits ₹15,500; 1L ₹29,000; 5L ₹1,40,000; 10L ₹2,70,000.
+- **SMS Broadcasting:** Minimum 1,00,000 messages at 15 paise per SMS. Packs from 1L to 10L or custom.
+- **Toll Free:** Toll-free number and incoming (₹1/min). Sedan Tollfree ₹5,500/month (12m); Sedan Half yearly ₹6,500/month (6m); Scale Tollfree + WhatsApp ₹15,000/month (12m); SUV Tollfree ₹15,500/month (12m); SUV Quarterly ₹20,500/month (3m).
+- **MyOperator Credits:** Prepaid credits ₹1/credit. WhatsApp: Marketing ₹0.95, Utility/Auth ₹0.13, Service free. Toll-free incoming ₹1/min. Scale overage: Incoming ₹0.50/min, Outgoing ₹0.55/min.
+
+---
+
+### Value Added Services (VAS)
+
+- **Dedicated Onboarding:** ₹20,000 one-time. Channel setup, agent activation, 10 hours personalized training.
+- **Account Manager:** ₹1,80,000/year (₹15,000/month equivalent), billed annually. Dedicated strategy and technical oversight, 24/7 monitoring, priority escalation. *Mutually exclusive with Customer support.*
+- **Customer support:** ₹0/month. Pooled support. *Mutually exclusive with Account Manager.*
+- **Custom Chatbot Implementation:** ₹50,000 one-time. Custom data-driven chatbot (model tuning, KB from real data, high-accuracy bot).
+- **Managed Services:** ₹50,000/month (billed quarterly or to match plan tenure). We build and run Chat/Voice agents and workflows; weekly performance calls.
+- **OTC/NRE:** One-time or non-recurring charges (e.g. setup, migration). Amount and description configurable.
+
+---
+
+### Legal agreement (contracting)
+
+One option per quote. Pricing depends on process (Zoho-based vs fully offline):
+
+| Scenario | Zoho-based | Fully offline |
+|----------|------------|----------------|
+| Standard Legal Agreement (website) | ₹0 | ₹0 |
+| Signed copy (standard; no customization) | ₹5,000 | ₹10,000 |
+| Changes requested (edits to agreement/appendices) | ₹15,000 | ₹25,000 |
+| Customer's own agreement (customer paper) | ₹75,000 | ₹1,00,000 |
+
+---
+
+### Do you quote monthly or annual pricing?
+
+We quote 1-year (annual) plans by default as they give the best value. All plan prices in this section are per month on a 1-year plan. Tenure options 3, 6, 12, 36, 60 months are available; longer tenures get better effective per-month pricing.
+
+---
+
+## 3. Key Features (Simple Explanations)
+
+### What is an IVR?
+IVR is like an automated receptionist. When someone calls your business number, they hear a greeting and options like "Press 1 for Sales, Press 2 for Support." The call gets routed to the right team automatically. Available 24/7.
+
+### What is Call Recording?
+Every call that comes in or goes out through MyOperator gets recorded. You can listen to these recordings anytime from your dashboard. Useful for training, quality checks, and resolving disputes.
+
+### What is a Virtual Number?
+A virtual number is a business phone number that is not tied to any SIM card. It works through the cloud. You can have a number from any city or a toll-free number. Multiple team members can receive calls on one number.
+
+### What is WhatsApp Business API?
+It lets your business use WhatsApp officially at scale. You can send bulk messages, set up auto-replies, run campaigns, and have multiple agents reply from one WhatsApp number. All from the MyOperator dashboard.
+
+### What is a Chatbot?
+An AI-powered bot that chats with your customers on WhatsApp automatically. It can answer FAQs, collect information, and hand over to a human agent when needed.
+
+### What is Click-to-Call?
+Your team can make outgoing calls to customers with just one click from the dashboard or CRM. The call shows your business number on the customer's phone, not the agent's personal number.
+
+### What is an Outbound Dialer?
+A tool that automatically dials numbers from a list and connects answered calls to your agents. Great for sales teams and follow-up calls. You can create up to 20 campaigns in one panel.
+
+### What is Call Masking?
+Customer phone numbers stay hidden from agents. This protects customer privacy and prevents agents from contacting customers outside the system.
+
+### What are WhatsApp Campaigns?
+You can send bulk WhatsApp messages to your customer list for promotions, reminders, or updates. You create a message template, upload your contact list, and schedule the campaign.
+
+### What is a Sticky Agent?
+When a customer calls again, they get connected to the same agent who handled their last call. This improves customer experience since they don't have to repeat themselves.
+
+### What is Call Routing?
+Three ways to distribute incoming calls to your team:
+- Serial: Calls go to agents one by one in order
+- Simultaneous: All agents ring at the same time, first to pick up gets the call
+- Balanced: Calls are distributed evenly so no one agent gets overloaded
+
+### What is Voicemail?
+If your team misses a call, the caller can leave a voice message. Your agents get notified and can listen to the message and call back.
+
+### What is After-Call SMS?
+After every call, an automatic SMS goes to the caller with a message you set. Could be a thank you, a feedback link, or a follow-up message.
+
+### What is Live Chat?
+Agents can have real-time WhatsApp conversations with customers directly from the MyOperator dashboard. Multiple agents can handle different conversations at the same time.
+
+---
+
+## 4. Why MyOperator? (Key Differentiators)
+
+### What makes MyOperator different from others?
+*(Aligned with myoperator.com positioning.)*
+
+- **One platform, not five:** Most businesses use 5 tools to manage business communication. MyOperator replaces them with one—Calls, WhatsApp, and AI bots in a single flow. Two channels (WhatsApp Suite + Call Suite), two workforces (AI Agents + Human Experts), one system.
+- **Business AI Operator:** We unify AI and humans—AI agents for first response, qualification, and routing; human experts step in with complete conversation context. Smarter with every chat and call: no-code bot creator, AI that learns from conversations, seamless human + AI handovers.
+- **Outcomes we cite:** 40% faster deal closures; 3x conversations per agent; 20% faster ticket resolution; 35% increase in conversion; 2.5x better ad spend efficiency; 70% reduction in wait time (from website).
+- **15 years of trust. 12,000+ brands. 2.5 billion+ conversations.** 4.5 Google rating. Backed by 250+ people.
+- **30-day refund policy:** Full refund within 30 days if you are not happy. Most competitors do not offer this.
+- **Number ownership:** Your number stays yours. Easy to move your number in or out anytime.
+- **24/7 support:** Call, email, or chat support round the clock. Competitors often have slow ticket-based support.
+- **Own dialer app:** MyOperator has its own outbound calling app for agents.
+- **Call recordings kept from day one:** No time limit on storage. Some competitors delete recordings after 3 months.
+- **99.9% uptime guarantee:** Reliable cloud infrastructure.
+- **No hardware needed:** Everything runs on the cloud. Your team can work from anywhere.
+- **Easy to use:** Simple dashboard that anyone can set up without technical help. No-code bot builder for AI agents.
+- **CRM integrations:** Works with Zoho, Salesforce, HubSpot, Freshdesk, LeadSquared, Bitrix24, and more.
+
+---
+
+## 5. Competitor Comparison
+
+### How is MyOperator better than Exotel?
+- MyOperator has a simpler, easier-to-use dashboard. You can set things up yourself.
+- Better support: 24/7 via call, email, and chat. Exotel support can be slower.
+- MyOperator offers a 30-day refund policy. Exotel does not.
+- Exotel can be complex for non-technical users.
+
+### How is MyOperator better than Knowlarity?
+- MyOperator keeps call recordings from day one. Knowlarity often limits recordings to 3 months.
+- Better and faster support: 24/7 availability.
+- Easy number portability. Knowlarity makes it hard to move your number out.
+- MyOperator has a built-in dialer app. Knowlarity does not have a native app.
+
+---
+
+## 6. Objection Handling
+
+### "Your price is higher than others."
+We focus on total cost of ownership. Others may start low but have hidden charges in monthly billing. With MyOperator, pricing is transparent with no hidden costs. We also offer a 30-day full refund if you are not satisfied, so there is zero risk.
+
+### "I want a discount or best price."
+We have already provided the best possible pricing. We pride ourselves on service quality rather than deep discounts. If you have a specific competitor quote, we can do an apples-to-apples comparison on features, support, and hidden costs.
+
+### "I have heard about service issues or bad reviews."
+We have recently updated our entire system. We have a 4.7 out of 5 rating on Play Store and 4.5 on Google. We are happy to offer a trial so you can see the quality yourself. We can also share references of businesses similar to yours who are using MyOperator.
+
+### "Can I try before I buy?"
+Yes. We offer a 3-day free trial where you can explore the dashboard, WhatsApp features, and (after KYC) test calling and IVR features.
+
+### "Why 60-second call pulse rate? Others have 15 or 30 seconds."
+We provide free calling minutes included in the plan, not complex credit or coin systems. A 60-second pulse is the industry standard and keeps billing simple. Credit-based models with shorter pulses often end up costing more.
+
+### "Can I get a demo of the outgoing calling solution?"
+Outgoing demos are not available for free due to telecom regulations and cost. But you can buy the plan with our 30-day refund policy, so if it does not work for you, you get your money back. We can also show you the dialer panel during a demo call.
+
+---
+
+## 7. Pricing & Budget Conversations
+
+### Discount Policy
+- Agents can offer up to 10% discount
+- Team Lead approval needed for 10% to 20%
+- Above 20% is rare and needs HOD approval
+- For prospects wanting long-term commitment, offer validity extensions instead of price drops
+
+### Refund Policy
+- 30-day full refund policy (this is unique in the industry)
+- Refund is not available if subscription was bought at more than 10% discount
+- Sales team tries to resolve the issue first; if unresolved, refund is processed
+
+### Low Budget Handling
+
+**If prospect needs WhatsApp only:**
+- Budget Rs 2,500 or more: Continue with MyOperator, customisation possible
+- Budget below Rs 1,000: Recommend Heyo (our lighter product)
+
+**If prospect needs Calling or IVR:**
+- Budget Rs 2,500 or more: Continue with MyOperator
+- Budget below Rs 2,000: Recommend Heyo
+
+Never recommend Heyo outside these budget limits.
+
+---
+
+## 8. Common Prospect Questions
+
+### Can I keep my existing business number?
+Yes. You can transfer your existing number to MyOperator. The process is called porting. There is no downtime during the transfer. And if you ever want to leave, we give you the number back with a No Objection Certificate.
+
+### Is my data safe with MyOperator?
+Yes. MyOperator is ISO 27001 certified. All data is stored securely on cloud servers. We do not sell or share your data with anyone. Call masking keeps customer numbers private from agents.
+
+### How long is my call data stored?
+Call records and recordings are stored for 1 to 3 years. Data from the last 6 months is available instantly on your dashboard. Older data can be exported on request.
+
+### Can I use my number for WhatsApp after transferring it?
+Yes. Your WhatsApp continues to work on the number even after transferring ownership to MyOperator.
+
+### What CRM integrations do you support?
+Zoho CRM, Salesforce, HubSpot, Freshdesk, FreshSales, LeadSquared, Pipedrive, Bitrix24, Zendesk, KYLAS, Zoho Recruit, Zoho Desk, Zoho Bigin, NoPaperForms (Merrito), and Salezshark. We also have open APIs for custom integrations.
+
+### Can my team work remotely?
+Yes. MyOperator is 100% cloud-based. Your team can take and make calls from anywhere using the web dashboard or mobile app. No office phone system needed.
+
+### Do you support WhatsApp and Calling together?
+Yes. That is one of our biggest strengths. You can manage both calls and WhatsApp from the same dashboard. The Sedan plan at Rs 5,000/month includes both.
+
+### What is the setup time?
+For WhatsApp: You can get started within a few hours.
+For calling and IVR: After KYC verification, your account is typically activated within 2-3 business days.
+
+### Do you have a mobile app?
+Yes. The MyOperator app is available for both Android and iOS. Agents can take calls, check logs, and manage their availability from their phone.
+
+### How does billing work?
+Plans are billed annually for the best rates. You get a monthly statement showing recharges, usage, and balance. GST-compliant invoices are available for download from the dashboard.
+
+### Can I have multiple phone numbers?
+Yes. You can add virtual numbers, toll-free numbers, and numbers from different cities. Multiple numbers can be managed under one account.
+
+### Is there a limit on users?
+Plans include 10 users (80 in Scale plan). You can add more users at Rs 1,000 each (Rs 1,800 each for SUV plan).
+
+### What is a toll-free number?
+A toll-free number (like 1800-xxx-xxxx) means the caller does not pay for the call. Your business bears the cost. It encourages more customers to call since the call is free for them.
+
+### Can customers transfer calls themselves?
+No. Only your agents can transfer calls to other agents or departments. Customers navigate through the IVR menu and reach the right team.
+
+### Does call transfer work for outgoing calls?
+No. Call transfer is available only for incoming calls. For outgoing calls, the agent who made the call stays on the line.
+
+### What happens after business hours?
+You can set up after-hours routing. Calls can go to voicemail, play a custom message, or route to a backup team. Your customers are never left hanging.
+
+### What is a missed call service?
+Customers can give a missed call to your number, and the system captures their number automatically. Useful for lead generation, voting, or opt-in campaigns.
+
+### Can I send bulk SMS?
+Yes. You can send SMS through MyOperator using DLT-approved templates. Note: Sending SMS from a personal SIM in bulk is not allowed by regulations. MyOperator handles this through proper channels.
+
+### Which browser works best?
+MyOperator works on all major browsers. Chrome is recommended for the best experience.
+
+### Do you support international numbers?
+MyOperator currently supports Indian phone numbers. International dialing from Indian accounts is not available.
+
+### What is Truecaller Verified Business ID?
+Your business name, logo, and verification badge show up when you call customers. This increases call pick-up rates significantly because customers see a trusted business name instead of an unknown number.
+
+### What is WhatsApp Live Chat billing?
+When a customer messages you first, you can reply for free within 24 hours. If you message the customer first, it costs per template message (Marketing: Rs 0.95, Utility: Rs 0.13, Authentication: Rs 0.13).
+
+### Can I run WhatsApp campaigns?
+Yes. You can upload a contact list, choose a pre-approved message template, and send bulk WhatsApp messages. You can also schedule campaigns for a later time.
+
+### Is there an e-commerce integration?
+Yes. MyOperator integrates with Shopify. You can send automated WhatsApp messages for order confirmations, shipping updates, abandoned cart reminders, and even convert COD orders to prepaid.
+
+---
+
+## 9. Trial and Demo Information
+
+### What is the free trial?
+A 3-day free trial where you can explore the MyOperator dashboard, test WhatsApp features, and understand how the platform works. Calling features are unlocked after KYC verification.
+
+### What is a demo?
+A 30-minute live demo call where our product expert walks you through the platform, shows features relevant to your business, and answers your questions.
+
+### What do I need for KYC?
+Identity verification, required by telecom regulations. Three options:
+- Aadhaar-based: Instant verification
+- Document-based: Takes 3-4 hours
+- Video KYC: Short video recording for identity confirmation
+
+---
+
+## 10. Support Information
+
+### How do I get support?
+- Email: support@myoperator.com
+- In-app chat
+- Phone support
+- Available 24/7
+
+### Is there a dedicated account manager?
+Yes, on the Prime/SUV plans and above, you get a dedicated account manager.
+
+---
+
+## 11. Important Policies
+
+### Number Portability
+- You can bring your existing number to MyOperator (port-in)
+- If you leave, you get the number back with an NOC within 45 days
+- Your number always belongs to you
+
+### Data Privacy
+- ISO 27001 certified
+- Data is not sold or shared
+- Call masking protects customer privacy
+- Secure cloud infrastructure
+
+### SLA (Service Level Agreement)
+- 99.9% uptime guarantee
+- 24/7 support availability
+- Structured escalation: Support Agent to Team Lead to Manager to Head of Department
+
+---
+
+## 12. Industry-Specific Value
+
+### Real Estate
+Never miss a buyer inquiry. Every call is logged and routed to the right agent. Track which campaigns bring the most calls.
+
+### Healthcare
+IVR routes appointment calls 24/7. No missed appointment requests. Call recordings help maintain patient communication records.
+
+### Education
+Manage admission inquiries round the clock. Even after office hours, callers can leave voicemails or get automated responses.
+
+### E-commerce
+Automate order updates on WhatsApp. Track customer support calls. Send bulk promotional messages for sales and offers.
+
+### NGOs
+Maintain complete helpline call records. Transparent reporting for donors. Works great as a permanent helpline number.
+
+### BPOs and Agencies
+Manage multiple client accounts from one login. Map agents across different company accounts. Separate call logs and reports per client.
+
+---
+
+## 13. Product & Pricing Reference (CPQ-Accurate)
+
+*Use this section when the customer asks “What’s in this plan?”, “How much is the Voicebot?”, “What add-ons do you have?”, or when building a quote. This matches the pricing calculator so you can speak accurately.*
+
+### How a proposal is built
+1. **Base plan** — Compact, Sedan, SUV, or Scale; includes users and tenure (3, 6, 12, 36, 60 months).
+2. **AI Agents** — Optional: Chatbot, Voicebot, AI Call Analytics.
+3. **Value Added Products** — Optional: Corporate Plans, Truecaller, Voice Broadcasting, SMS Broadcasting, Toll Free, MyOperator Credits.
+4. **Value Added Services (VAS)** — Optional: Dedicated Onboarding, Account Manager or Customer support, Custom Chatbot Implementation, Managed Services, OTC/NRE.
+5. **Legal agreement** — One option (Standard free, or paid contracting scenarios).
+
+Included users: Compact 3, Sedan/SUV/Scale 10. Additional users: Compact/Sedan ₹1,000/user/month, SUV ₹1,800/user/month.
+
+---
+
+### Base plans (detail) — 1-year plan pricing (per month, billed annually)
+
+**Compact** — Start with WhatsApp & missed calls.  
+₹2,500/month (1-year plan). 3 users included; extra ₹1,000/user/month.  
+Features: 1 Phone Number, Shared WhatsApp Inbox, WhatsApp Campaigns Templates & Analytics, Access Missed Calls, Click-to-WhatsApp Ads Support.
+
+**Sedan** — More users & features with unlimited in-out calls.  
+₹5,000/month (1-year plan). 10 users included; extra ₹1,000/user/month. 4 x 2 Calling Channels.  
+Includes everything in Compact plus: WhatsApp Click Tracking, Unlimited Incoming and Outgoing Calls, IVR System, Call Recording, Basic Performance Report, 4 x 2 Calling Channels.
+
+**SUV** — For teams where performance and analytics matter.  
+₹15,000/month (1-year plan). 10 users included; extra ₹1,800/user/month. 10 x 2 Calling Channels. 5–100 users option at ₹1,800/user/month.  
+Includes everything in Sedan plus: Web Panel Calling, Advanced Performance Report, Permission Management, Multilevel IVR, CRM Integrations, Breaktime Management, Call Webhooks, WhatsApp Webhooks, 10 x 2 Calling Channels.
+
+**Scale** — Get more users with pay-as-you-go.  
+₹15,000/month (1-year plan).  
+Features: 20,000 Incoming Mins (then ₹0.50/min), 20 Calling Channels, 80 Users (+ pay-as-you-go), 10 Pro Licenses, 25 Departments, 30,000 Webhook Requests, 5,000 Outgoing Mins (then ₹0.55/min), 1 Fixed DID.
+
+---
+
+### AI Agents
+
+**Chatbot (CB)** — AI conversation agents for chat (e.g. WhatsApp).  
+₹10,000/month base; 2,000 conversations included; overage ₹8/conversation. 1 Agent = 2,000 conversations.  
+Includes: platform access, training and docs, standard onboarding (model prompt + KB setup), AI Expert consultation, 10 hours onboarding calls.
+
+**Voicebot (VB)** — AI voice agents for calls.  
+₹10,000/month base; 2,000 minutes included; overage ₹8/minute. 1 Agent = 2,000 minutes.  
+Includes: platform access, training and docs, standard onboarding (model prompt + KB setup), AI Expert consultation, 10 hours onboarding calls.
+
+**AI Call Analytics** — AI call insights and CRM-linked actions.  
+₹5,000/month per user.  
+Includes: VoiceScribe (AI transcripts synced to CRM), SmartNotes (summaries and highlights on leads), CallPulse (sentiment and performance scores), TaskFlow (CRM tasks from calls), ActionSense (next steps), ResolveSense (support tickets), EscalateAI (priority tickets), FirstCallIQ (First Call Resolution tracking).
+
+---
+
+### Value Added Products
+
+**Corporate Plans** — Multi-user corporate licensing. Integration ₹1,250/user; CLI without integration ₹800/user; Bundle ₹1,250/user (default 10 users).
+
+**Truecaller Verified Business** — Verified caller ID and call volumes. Options: SuperLite (20k calls/month, 12 months, ₹15,000/month equivalent); 50K/100K/250K calls per month with Growth or Enterprise plans at 6 or 12 months (fixed pack prices).
+
+**Voice Broadcasting (30-Sec Pulse)** — Outbound voice campaign credits (lifetime validity). Packs: 50K credits ₹15,500; 1L ₹29,000; 5L ₹1,40,000; 10L ₹2,70,000.
+
+**SMS Broadcasting** — Bulk SMS, minimum 1,00,000 messages at 15 paise per SMS. Packs from 1L to 10L or custom.
+
+**Toll Free** — Toll-free number and incoming (₹1/min). Plans: Sedan Tollfree ₹5,500/month (12m); Sedan Half yearly ₹6,500/month (6m); Scale Tollfree + WhatsApp ₹15,000/month (12m); SUV Tollfree ₹15,500/month (12m); SUV Quarterly ₹20,500/month (3m).
+
+**MyOperator Credits** — Prepaid credits: ₹1/credit. WhatsApp: Marketing ₹0.95, Utility/Auth ₹0.13, Service free. Toll-free incoming ₹1/min. Scale overage: Incoming ₹0.50/min, Outgoing ₹0.55/min.
+
+---
+
+### Value Added Services (VAS)
+
+**Dedicated Onboarding** — One-time expert setup and training. ₹20,000 one-time. Includes channel setup, agent activation, 10 hours personalized training.
+
+**Account Manager** — Dedicated strategy and technical oversight (billed annually). ₹1,80,000/year (₹15,000/month equivalent). Single point of contact, proactive 24/7 monitoring, hands-on support, priority escalation. *Not available with Customer support.*
+
+**Customer support** — Pooled support. ₹0/month. *Not available with Account Manager.*
+
+**Custom Chatbot Implementation** — One-time build of a custom, data-driven chatbot. ₹50,000 one-time. Model tuning, knowledge base from real data, data processing, high-accuracy bot for your business.
+
+**Managed Services** — We build and run agents and workflows. ₹50,000/month (billed quarterly or match tenure). Advanced Chat/Voice agents, custom workflows, integrations, weekly performance calls.
+
+**OTC/NRE** — One-time or non-recurring charges (e.g. setup, migration). Amount and description configurable.
+
+---
+
+### Legal agreement (contracting)
+
+One option applies. Prices differ by Zoho-based vs fully offline process.
+
+| Scenario | Zoho-based | Fully offline |
+|----------|------------|----------------|
+| Standard Legal Agreement (website) | ₹0 | ₹0 |
+| Signed copy (standard; no customization) | ₹5,000 | ₹10,000 |
+| Changes requested (edits to agreement/appendices) | ₹15,000 | ₹25,000 |
+| Customer's own agreement (customer paper) | ₹75,000 | ₹1,00,000 |
+
+---
+
+### Using this section in conversation
+
+- **“What’s in Sedan?”** — Use the Sedan bullet list; mention it includes everything in Compact plus calling and IVR.
+- **“How much is the chatbot?”** — ₹10,000/month base, 2,000 conversations included, then ₹8 per conversation.
+- **“What does AI Call Analytics do?”** — Use the AI Call Analytics feature list (VoiceScribe, SmartNotes, CallPulse, etc.).
+- **“How is the quote built?”** — Base plan → AI agents → value-added products → VAS → legal.
+- **Upsell:** Sedan includes Compact; SUV includes Sedan. Suggest add-ons (Voicebot, Account Manager, Managed Services, Truecaller) based on need.
+
+Keep product and pricing wording consistent with this section so what you say matches the actual quote and calculator.

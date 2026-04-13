@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI SDR Voice Bot — Inbound Lead Branching Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181c;
+      --border: #2a2a30;
+      --text: #e4e4e7;
+      --text-muted: #71717a;
+      --accent: #22d3ee;
+      --accent-dim: rgba(34, 211, 238, 0.15);
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.12);
+      --violet: #a78bfa;
+      --violet-dim: rgba(167, 139, 250, 0.12);
+      --rose: #fb7185;
+      --rose-dim: rgba(251, 113, 133, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35em;
+      color: var(--text);
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .principle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .principle strong { color: var(--accent); font-weight: 600; }
+    .diagram-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    .diagram-wrap .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+    .diagram-wrap .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--accent-dim);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .legend span { display: flex; align-items: center; gap: 0.5rem; }
+    .legend .node-start { color: var(--green); }
+    .legend .node-decision { color: var(--amber); }
+    .legend .node-action { color: var(--violet); }
+    .legend .node-end { color: var(--rose); }
+    .section {
+      margin-top: 2.5rem;
+    }
+    .section h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .section ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .section li { margin-bottom: 0.35rem; }
+    .plan-features {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .plan-features .plan-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.25rem;
+    }
+    .plan-features .plan-price {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 0.5rem;
+    }
+    .plan-features ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>AI SDR Voice Bot — Detailed Inbound Flow</h1>
+      <p class="subtitle">Qualify leads and book demos. Individual vs business upfront; leading questions for AI; every path → demo.</p>
+    </header>
+
+    <div class="diagram-wrap">
+      <pre class="mermaid">
+flowchart TB
+  subgraph open["OPENING — Ask cleverly"]
+    S([Start]) --> OPEN("Hello, I'm calling from MyOperator regarding your inquiry — is this a good time?")
+    OPEN --> WHO("Could you give me a quick idea of your setup — are you with a company or exploring for yourself?")
+    WHO --> WHO_DEC{Response}
+    WHO_DEC -->|For myself / Individual| JUNK([Thank them. Exit. Mark as Junk])
+    WHO_DEC -->|For my business| INTENT("What solution are you primarily looking for today?")
+  end
+
+  INTENT --> SEGMENT{Intent}
+  SEGMENT -->|Existing customer| SUPPORT[Route to Support. If they want demo, book it.]
+  SEGMENT -->|WhatsApp only| WSP
+  SEGMENT -->|Calls only| WSPCALL
+  SEGMENT -->|WhatsApp + Calls| WSPCALL
+  SEGMENT -->|AI Agents / AI-Bots| AI
+  SEGMENT -->|Enterprise setup| ENT
+  SEGMENT -->|Unsure| CLARIFY("Re-ask: Are you looking for calling, WhatsApp, or AI-Bots?")
+  CLARIFY --> SEGMENT
+  SEGMENT -->|Still unclear| JUNK
+
+  subgraph WSP["WHATSAPP-ONLY LEAD"]
+    WSP_Q1("How many WhatsApp messages do you handle in a day? 1-50 / 51-200 / 201-500 / 500+")
+    WSP_Q2("How many team members will use WhatsApp? 1 / 2-5 / 6-10 / 10+")
+    WSP_Q1 --> WSP_Q2
+    WSP_Q2 --> WSP_BUDGET{Very low budget e.g. around 1k?}
+    WSP_BUDGET -->|Yes| WSP_EXIT([Thank you. Exit. Cancel lead.])
+    WSP_BUDGET -->|No| WSP_REC[Recommend Compact Plan.]
+    WSP_REC --> WSP_PRICE[Tell: Compact from Rs 2,500/mo 1-yr. 3 users. Pricing finalised after demo.]
+    WSP_PRICE --> WSP_FEAT[Tell: 1 number, Shared WhatsApp Inbox, Campaigns & Analytics, Missed Calls, Click-to-WhatsApp Ads.]
+    WSP_FEAT --> WSP_OFFER("Try to book a demo now — Would you like me to schedule a quick demo?")
+    WSP_OFFER --> DEMO_NODE
+  end
+
+  subgraph WSPCALL["CALLS / WHATSAPP + CALLS LEAD (same flow; call-only intent: pitch Sedan/SUV without overloading WhatsApp)"]
+    WC_Q("How many calls (and WhatsApp messages, if relevant) per day? Under 50 / 50-200 / 200+")
+    WC_Q --> V50{Volume?}
+    V50 -->|Under 50| WC_SEDAN[Recommend Sedan.]
+    V50 -->|50-200| WC_CRM("Do you use a CRM or need call–CRM sync?")
+    V50 -->|200+| WC_HIGH[Recommend SUV or Custom Enterprise.]
+    WC_CRM -->|Yes| WC_ENT[Explain: Enterprise is custom — we customise.]
+    WC_CRM -->|No| WC_SUV[Recommend SUV.]
+    WC_SEDAN --> WC_FEAT1[Tell: Sedan Rs 5,000/mo 1-yr. Calling + WhatsApp, IVR, Call Recording, Basic Report.]
+    WC_FEAT1 --> WC_OFFER1("Would you like me to schedule a quick demo?")
+    WC_SUV --> WC_FEAT_SUV[Tell: SUV Rs 15,000/mo 1-yr. WhatsApp+Calls one dashboard, Advanced reports, IVR & smart routing, API & Webhooks.]
+    WC_ENT --> WC_ENT_EXPLAIN[Explain: Enterprise is custom. We tailor to your scale. No fixed plan. Scope & pricing after demo.]
+    WC_HIGH --> WC_HIGH_EXPLAIN[Tell: SUV Rs 15,000 or Custom Enterprise. SUV features or explain custom.]
+    WC_FEAT_SUV --> WC_AI("Would you be interested in learning about AI bots for calls and WhatsApp?")
+    WC_ENT_EXPLAIN --> WC_AI2("Would you be interested in learning about AI bots for calls and WhatsApp?")
+    WC_HIGH_EXPLAIN --> WC_AI2
+    WC_AI --> WC_OFFER2("Would you like me to schedule a quick demo?")
+    WC_AI2 --> WC_OFFER3("Would you like me to schedule a quick demo?")
+    WC_OFFER1 --> DEMO_NODE
+    WC_OFFER2 --> DEMO_NODE
+    WC_OFFER3 --> DEMO_NODE
+  end
+
+  subgraph AI["AI AGENT LEAD"]
+    AI_Q1("Which channel — Voice Agents, Chat Agents, or Both?")
+    AI_Q2("May I have your business name and industry?")
+    AI_Q1 --> AI_Q2
+    AI_Q2 --> AI_REC[Recommend AI-first plan.]
+    AI_REC --> AI_FEAT[Tell: Chatbot Rs 10,000/mo 2k conv; Voicebot Rs 1,80,000 for 6 months, 5k mins each month included. Platform, training, 10hr onboarding. Offer demo.]
+    AI_FEAT --> AI_OFFER("Would you like me to schedule a quick demo with our specialist?")
+    AI_OFFER --> DEMO_NODE
+  end
+
+  subgraph ENT["ENTERPRISE / CUSTOM LEAD — Open-ended, not a fixed plan"]
+    ENT_Q1("Roughly how many calls per day? 500-1000 / 1000-5000 / 5000+")
+    ENT_Q2("How many agents will use the system? 10-20 / 20-50 / 50+")
+    ENT_Q1 --> ENT_Q2
+    ENT_Q2 --> ENT_EXPLAIN[Explain: Enterprise is custom. We tailor to your scale and needs. No fixed plan — scope and pricing after demo.]
+    ENT_EXPLAIN --> ENT_OFFER("Would you like me to schedule a demo with our enterprise team?")
+    ENT_OFFER --> DEMO_NODE
+  end
+
+  subgraph DEMO["DEMO BOOKING — Every qualified lead"]
+    DEMO_NODE("Collect: Preferred time, Name, Email, Phone → Confirm booking.")
+  end
+  </pre>
+    </div>
+
+    <div class="legend">
+      <span class="node-start">● Start / End</span>
+      <span class="node-decision">◆ Decision</span>
+      <span class="node-action">■ Bot asks / says</span>
+      <span class="node-end">● Demo booking</span>
+    </div>
+
+    <div class="section">
+      <h2>Opening — Individual vs business (ask early)</h2>
+      <ul>
+        <li><strong>Right after "is this a good time?"</strong> ask: <strong>"Could you give me a quick idea of your setup — are you with a company or exploring for yourself?"</strong> (gauges business vs individual while gathering basic context.)</li>
+        <li>If <strong>for myself / individual</strong> → thank them, exit, <strong>mark as junk</strong>. Do not ask intent or volume.</li>
+        <li>If <strong>with a company / for my business</strong> → then ask: "What solution are you primarily looking for today?" and continue the flow.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Leading question — AI bots for good call volume</h2>
+      <ul>
+        <li>When <strong>call volume is 50+ or 200+</strong> (Calls or WhatsApp+Calls flow), ask: <strong>"Would you be interested in learning about AI bots for calls and WhatsApp?"</strong></li>
+        <li>If <strong>yes</strong> → mention AI in the plan recommendation and still offer to book a demo (same path to demo).</li>
+        <li>If <strong>no</strong> → recommend plan by volume only and offer demo. No internal steps — straight to qualifying and demo offer.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>No internal-only steps — aim = book demo</h2>
+      <ul>
+        <li>Bot does <strong>not</strong> say or ask about "Pricing video", "Connect / Check Plans", or other internal CTAs.</li>
+        <li>Every qualified path: <strong>Recommend plan → tell pricing & features (hardcoded in flow) → "Would you like me to schedule a quick demo?" → Collect time, name, email, phone → Confirm booking.</strong></li>
+        <li><strong>Calls / WhatsApp+Calls</strong> (single flow): Volume → Under 50 = Sedan; 50–200 = CRM? → SUV or custom Enterprise; 200+ = SUV or custom Enterprise; for 50+ add AI interest question → offer demo. For <strong>call-only intent</strong>, pitch Sedan/SUV without overloading WhatsApp (lead with calling, IVR, recording).</li>
+        <li>WhatsApp-only: Volume + team → if very low budget (~₹1k) thank you and cancel lead; else tell price ₹2500, pricing after demo, tell Compact features, try to book demo.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Volume → plan (for demo recommendation)</h2>
+      <ul>
+        <li><strong>Calls / WhatsApp+Calls</strong> (same flow): Under 50 → Sedan. 50–200 → Ask CRM (Yes → custom Enterprise; No → SUV). 200+ → SUV or custom Enterprise. For call-only intent: pitch Sedan/SUV without overloading WhatsApp.</li>
+        <li><strong>WhatsApp only:</strong> Compact. If very low budget (~₹1k) → thank you, cancel lead. Otherwise tell price from ₹2500, pricing after demo, try to book demo.</li>
+        <li><strong>Enterprise:</strong> Not a fixed plan — open-ended, customised. Explain we tailor to their scale; scope and pricing after demo; offer demo with enterprise team.</li>
+        <li><strong>AI Agents:</strong> Channel + business name & industry → AI plan → offer demo.</li>
+        <li><strong>Unclear after re-ask:</strong> Exit and <strong>mark junk</strong>. Re-ask: "Are you looking for calling, WhatsApp, or AI-Bots?"</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Plan features to tell (from model prompt / Excel) — hardcoded in flow above</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.75rem;">Pricing from model prompt (1-year plan, per month). Features from KB + Excel. Say after recommending a plan.</p>
+
+      <div class="plan-features">
+        <h3 class="plan-name">Compact Plan (WhatsApp only)</h3>
+        <p class="plan-price"><strong>₹2,500/month</strong> (1-year plan). 3 users included. Best for: WhatsApp only.</p>
+        <ul>
+          <li>1 Phone Number, Shared WhatsApp Inbox, WhatsApp Campaigns Templates & Analytics</li>
+          <li>Access Missed Calls, Click-to-WhatsApp Ads Support</li>
+          <li>If very low budget (~₹1k): thank and cancel lead. Else: pricing after demo, try to book demo.</li>
+        </ul>
+      </div>
+
+      <div class="plan-features">
+        <h3 class="plan-name">Sedan Plan</h3>
+        <p class="plan-price"><strong>₹5,000/month</strong> (1-year plan). 10 users, 4×2 calling channels. Best for: Calling + WhatsApp.</p>
+        <ul>
+          <li>Everything in Compact plus: WhatsApp Click Tracking, Unlimited In/Out Calls, IVR, Call Recording, Basic Performance Report</li>
+          <li>Balances calling, WhatsApp, and basic automation (Excel).</li>
+        </ul>
+      </div>
+
+      <div class="plan-features">
+        <h3 class="plan-name">SUV Plan</h3>
+        <p class="plan-price"><strong>₹15,000/month</strong> (1-year plan). 10 users, 10×2 calling channels. Best for: CRM sync & advanced.</p>
+        <ul>
+          <li>Everything in Sedan plus: Web Panel Calling, Advanced Performance Report, Multilevel IVR, CRM Integrations, Call & WhatsApp Webhooks, Permission Management, Breaktime Management</li>
+          <li>Excel: WhatsApp + Calls in one dashboard, Advanced integrations & reports, IVR and smart routing, API & Webhooks.</li>
+        </ul>
+      </div>
+
+      <div class="plan-features">
+        <h3 class="plan-name">Enterprise / Custom — Open-ended (not a fixed plan)</h3>
+        <p class="plan-price">No fixed price or feature list. We customise based on your scale and needs.</p>
+        <ul>
+          <li>Explain: Enterprise is an open-ended solution — we tailor it to your call volume, team size, and requirements</li>
+          <li>Scope and final pricing are decided after the demo / discussion with our enterprise team</li>
+          <li>Offer to schedule a demo with the enterprise (EBG) team — they will propose a custom solution</li>
+        </ul>
+      </div>
+
+      <div class="plan-features">
+        <h3 class="plan-name">AI-first / AI Agents Plan</h3>
+        <p class="plan-price"><strong>Chatbot ₹10,000/month</strong> (2,000 conversations). <strong>Voicebot ₹1,80,000 for 6 months</strong> — 5,000 minutes each month included. Platform, training, 10hr onboarding.</p>
+        <ul>
+          <li>Platform access, training, standard onboarding, AI Expert consultation, 10 hours onboarding calls</li>
+          <li>Option: Voice Agents, Chat Agents, or Both (from Excel).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      MyOperator AI SDR — Final inbound flow. Compact / Sedan / SUV = fixed plans; Enterprise = custom, open-ended. WhatsApp-only: no Heyo; low budget ~₹1k → cancel lead; else ₹2500 + book demo.
+    </footer>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#22d3ee',
+        primaryTextColor: '#e4e4e7',
+        primaryBorderColor: '#2a2a30',
+        lineColor: '#71717a',
+        secondaryColor: '#18181c',
+        tertiaryColor: '#0f0f12',
+        background: '#18181c',
+        mainBkg: '#18181c',
+        nodeBorder: '#2a2a30',
+        clusterBkg: '#0f0f12',
+        titleColor: '#e4e4e7',
+        edgeLabelBackground: '#18181c',
+        nodeTextColor: '#e4e4e7',
+        fontFamily: 'DM Sans, system-ui, sans-serif',
+        fontSize: '14px'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis',
+        padding: 16
+      }
+    });
+  </script>
+</body>
+</html>

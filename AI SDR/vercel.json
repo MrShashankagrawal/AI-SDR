@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/", "destination": "/web/AI-SDR-Voice-Bot-Flow-Diagram.html" },
+    { "source": "/flow", "destination": "/web/AI-SDR-Voice-Bot-Flow-Diagram.html" }
+  ]
+}
