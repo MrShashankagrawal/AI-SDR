@@ -1,3 +1,11 @@
+"""Build the one-page per-model cover purchase list.
+
+Quantities are read straight out of cover-tracker.gs so the PDF and the
+Google Sheet can never drift apart. Models are grouped into families
+(Redmi number series, Galaxy A series, ...) and ordered numerically inside
+each family, so similar models sit together for filtering on a supplier site.
+"""
+
 import re
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -10,9 +18,9 @@ GS = "/home/user/AI-SDR/market-research/cover-tracker.gs"
 
 INK, INK2, INK3 = colors.HexColor("#131822"), colors.HexColor("#4E5969"), colors.HexColor("#8A94A6")
 RULE, HAIR = colors.HexColor("#C9D3E0"), colors.HexColor("#E8EDF4")
-ACCENT = colors.HexColor("#2B4C7E")
 
-# price band per model, taken from the Seoni counter list
+# ---------------------------------------------------------------- price bands
+
 PRICE = {}
 def band(price, models):
     for m in models:
@@ -45,7 +53,54 @@ band("45,000", ["iPhone 13 Pro", "iPhone 14 Pro"])
 band("55,000", ["iPhone 15", "iPhone 16", "iPhone 16e"])
 band("82,900", ["iPhone 17"])
 
-# pull the model/quantity table straight out of the tracker script
+# ------------------------------------------------------------------ families
+
+FAMILY_RULES = [
+    (r"^Redmi Note", "Redmi Note series"),
+    (r"^Redmi A\d",  "Redmi A series"),
+    (r"^Redmi \d",   "Redmi number series"),
+    (r"^vivo T",     "vivo T series"),
+    (r"^vivo Y",     "vivo Y series"),
+    (r"^Galaxy A",   "Galaxy A series"),
+    (r"^Galaxy M",   "Galaxy M series"),
+    (r"^Galaxy F",   "Galaxy F series"),
+    (r"^realme C",   "realme C series"),
+    (r"^Narzo",      "Narzo series"),
+    (r"^OPPO A",     "OPPO A series"),
+    (r"^OPPO K",     "OPPO K series"),
+    (r"^POCO C",     "POCO C series"),
+    (r"^POCO M",     "POCO M series"),
+    (r"^Moto G",     "Moto G series"),
+    (r"^itel",       "itel"),
+    (r"^Tecno",      "Tecno"),
+    (r"^Infinix",    "Infinix"),
+    (r"^iPhone",     "iPhone"),
+    (r"^Lava",       "Walk-in buffer"),
+]
+
+SUFFIX_RANK = {"": 0, "A": 1, "C": 2, "e": 3, "s": 4, "x": 5,
+               "Plus": 6, "Pro": 7, "SE": 8, "Lite": 9}
+
+def family_of(model):
+    for pattern, label in FAMILY_RULES:
+        if re.match(pattern, model):
+            return label
+    raise AssertionError("no family rule for %r" % model)
+
+def sort_key(model):
+    """Position inside a family: Redmi 12 < Redmi 12C < Redmi 13C."""
+    core = re.sub(r"\s*5G$", "", model)
+    m = re.search(r"(\d+)\s*([A-Za-z]*)", core)
+    if not m:
+        return (0, 0, core)
+    num = int(m.group(1))
+    suffix = m.group(2)
+    tail = core[m.end():].strip()
+    rank = SUFFIX_RANK.get(suffix if suffix else tail, 50)
+    return (num, rank, core)
+
+# ------------------------------------------------- read quantities from the gs
+
 blk = open(GS).read().split("var DATA = [", 1)[1].split("\n];", 1)[0]
 GROUPS, cur = [], None
 for line in blk.splitlines():
@@ -57,18 +112,28 @@ for line in blk.splitlines():
     for m, q in re.findall(r"\['([^']+)',\s*(\d+)\]", line):
         cur["m"].append([m, int(q)])
 
-# most bought at the top, least at the bottom, within each brand
 for g in GROUPS:
-    g["m"].sort(key=lambda x: -x[1])
-    g["total"] = sum(q for _, q in g["m"])
+    fams = {}
+    for model, qty in g["m"]:
+        fams.setdefault(family_of(model), []).append((model, qty))
+    ordered = []
+    for label, members in fams.items():
+        members.sort(key=lambda x: sort_key(x[0]))
+        ordered.append({"label": label, "members": members,
+                        "total": sum(q for _, q in members)})
+    ordered.sort(key=lambda f: -f["total"])
+    g["families"] = ordered
+    g["total"] = sum(f["total"] for f in ordered)
 
 TOTAL = sum(g["total"] for g in GROUPS)
 NMODELS = sum(len(g["m"]) for g in GROUPS)
+NFAM = sum(len(g["families"]) for g in GROUPS)
 missing = [m for g in GROUPS for m, _ in g["m"] if m not in PRICE]
 assert not missing, "no price band for: %s" % missing
-assert TOTAL == 1100, "total is %d" % TOTAL
+assert TOTAL == 1100, "total is %d, expected 1100" % TOTAL
 
-# styles
+# ------------------------------------------------------------------- styling
+
 title_st = ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=16, leading=18.5, textColor=INK)
 eyebrow_st = ParagraphStyle("e", fontName="Courier-Bold", fontSize=6.6, leading=8.5, textColor=INK3)
 sub_st = ParagraphStyle("s", fontName="Helvetica", fontSize=8, leading=11, textColor=INK2)
@@ -76,61 +141,84 @@ th_st = ParagraphStyle("th", fontName="Courier-Bold", fontSize=5.6, leading=7.5,
 th_r = ParagraphStyle("thr", parent=th_st, alignment=2)
 brand_st = ParagraphStyle("b", fontName="Helvetica-Bold", fontSize=7.6, leading=9.4, textColor=INK)
 btot_st = ParagraphStyle("bt", fontName="Courier-Bold", fontSize=7.4, leading=9.4, textColor=INK, alignment=2)
-model_st = ParagraphStyle("m", fontName="Helvetica", fontSize=7, leading=8.6, textColor=INK)
-price_st = ParagraphStyle("p", fontName="Courier", fontSize=6.6, leading=8.6, textColor=INK2, alignment=2)
-qty_st = ParagraphStyle("q", fontName="Courier-Bold", fontSize=7.2, leading=8.6, textColor=INK, alignment=2)
-rank_st = ParagraphStyle("r", fontName="Courier", fontSize=5.8, leading=8.6, textColor=INK3)
+fam_st = ParagraphStyle("fam", fontName="Courier-Bold", fontSize=5.7, leading=7.4, textColor=INK3)
+famq_st = ParagraphStyle("famq", fontName="Courier", fontSize=5.7, leading=7.4, textColor=INK3, alignment=2)
+model_st = ParagraphStyle("m", fontName="Helvetica", fontSize=7, leading=8.2, textColor=INK)
+price_st = ParagraphStyle("p", fontName="Courier", fontSize=6.6, leading=8.2, textColor=INK2, alignment=2)
+qty_st = ParagraphStyle("q", fontName="Courier-Bold", fontSize=7.2, leading=8.2, textColor=INK, alignment=2)
 foot_st = ParagraphStyle("f", fontName="Helvetica", fontSize=6.4, leading=8.6, textColor=INK3)
 
-COLW = [7.5 * mm, 43 * mm, 18.5 * mm, 15 * mm]
+COLW = [50 * mm, 18.5 * mm, 15 * mm]
+GUTTER = 6 * mm
 
 def build_column(groups):
-    rows = [[Paragraph("#", th_st), Paragraph("MODEL", th_st),
-             Paragraph("PRICE Rs", th_r), Paragraph("BUY", th_r)]]
+    rows = [[Paragraph("MODEL", th_st), Paragraph("PRICE Rs", th_r),
+             Paragraph("BUY", th_r)]]
     st = [
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (0, -1), 3),
+        ("LEFTPADDING", (0, 0), (0, -1), 4),
         ("RIGHTPADDING", (-1, 0), (-1, -1), 4),
-        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+        ("TOPPADDING", (0, 0), (-1, -1), 1.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.0),
         ("LINEBELOW", (0, 0), (-1, 0), 0.7, RULE),
     ]
     r = 1
     for g in groups:
         rows.append([Paragraph(g["b"], brand_st), "",
-                     Paragraph("", price_st), Paragraph(str(g["total"]), btot_st)])
+                     Paragraph(str(g["total"]), btot_st)])
         st += [
             ("SPAN", (0, r), (1, r)),
             ("BACKGROUND", (0, r), (-1, r), colors.HexColor(g["t"])),
             ("LINEBEFORE", (0, r), (0, r), 2.2, colors.HexColor(g["a"])),
             ("LINEABOVE", (0, r), (-1, r), 0.6, RULE),
             ("LINEBELOW", (0, r), (-1, r), 0.4, RULE),
-            ("TOPPADDING", (0, r), (-1, r), 2.4),
-            ("BOTTOMPADDING", (0, r), (-1, r), 2.4),
+            ("TOPPADDING", (0, r), (-1, r), 2.0),
+            ("BOTTOMPADDING", (0, r), (-1, r), 2.0),
         ]
         r += 1
-        for i, (m, q) in enumerate(g["m"], 1):
-            rows.append([Paragraph(str(i), rank_st), Paragraph(m, model_st),
-                         Paragraph(PRICE[m], price_st), Paragraph(str(q), qty_st)])
-            if i < len(g["m"]):
-                st.append(("LINEBELOW", (0, r), (-1, r), 0.3, HAIR))
-            r += 1
+
+        show_family = len(g["families"]) > 1
+        for fi, fam in enumerate(g["families"]):
+            if show_family:
+                rows.append([Paragraph(fam["label"].upper(), fam_st), "",
+                             Paragraph(str(fam["total"]), famq_st)])
+                st += [
+                    ("SPAN", (0, r), (1, r)),
+                    ("TOPPADDING", (0, r), (-1, r), 2.2),
+                    ("BOTTOMPADDING", (0, r), (-1, r), 0.6),
+                    ("LEFTPADDING", (0, r), (0, r), 6),
+                ]
+                if fi:
+                    st.append(("LINEABOVE", (0, r), (-1, r), 0.3, HAIR))
+                r += 1
+            for i, (model, qty) in enumerate(fam["members"]):
+                rows.append([Paragraph(model, model_st),
+                             Paragraph(PRICE[model], price_st),
+                             Paragraph(str(qty), qty_st)])
+                st.append(("LEFTPADDING", (0, r), (0, r), 10 if show_family else 6))
+                if i < len(fam["members"]) - 1:
+                    st.append(("LINEBELOW", (0, r), (-1, r), 0.3, HAIR))
+                r += 1
     st.append(("LINEBELOW", (0, r - 1), (-1, r - 1), 0.7, RULE))
     t = Table(rows, colWidths=COLW)
     t.setStyle(TableStyle(st))
     return t
 
-# balance the two columns on brand boundaries
-counts = [1 + len(g["m"]) for g in GROUPS]
+counts = []
+for g in GROUPS:
+    n = 1 + len(g["m"])
+    if len(g["families"]) > 1:
+        n += len(g["families"])
+    counts.append(n)
+
 best, split = None, 1
 for k in range(1, len(GROUPS)):
     diff = abs(sum(counts[:k]) - sum(counts[k:]))
     if best is None or diff < best:
         best, split = diff, k
-left, right = GROUPS[:split], GROUPS[split:]
 
-outer = Table([[build_column(left), "", build_column(right)]],
-              colWidths=[sum(COLW), 6 * mm, sum(COLW)])
+outer = Table([[build_column(GROUPS[:split]), "", build_column(GROUPS[split:])]],
+              colWidths=[sum(COLW), GUTTER, sum(COLW)])
 outer.setStyle(TableStyle([
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ("LEFTPADDING", (0, 0), (-1, -1), 0),
@@ -139,7 +227,7 @@ outer.setStyle(TableStyle([
     ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
 ]))
 
-W = sum(COLW) * 2 + 6 * mm
+W = sum(COLW) * 2 + GUTTER
 hr = Table([[""]], colWidths=[W], rowHeights=[1.6])
 hr.setStyle(TableStyle([
     ("BACKGROUND", (0, 0), (-1, -1), INK),
@@ -161,9 +249,8 @@ story = [
     hr,
     Spacer(1, 4),
     Paragraph("%d phone models across %d brands, totalling <b>%d cover pieces</b> for the "
-              "initial inventory. Brands are sequenced by sales share; within each brand the "
-              "highest-selling model sits at the top and the lowest at the bottom. Price is the "
-              "handset's counter price, shown to place the model in its segment."
+              "initial inventory. Models are grouped into series and run in number order inside "
+              "each series, so related models stay together while you filter on the supplier site."
               % (NMODELS, len(GROUPS), TOTAL), sub_st),
     Spacer(1, 6),
     outer,
@@ -177,4 +264,5 @@ story = [
 
 doc.build(story)
 print("written:", OUT)
-print("models:", NMODELS, " total:", TOTAL, " split:", len(left), "/", len(right), "brands")
+print("models: %d  families: %d  total: %d  split: %d/%d brands"
+      % (NMODELS, NFAM, TOTAL, split, len(GROUPS) - split))
