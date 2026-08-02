@@ -19,6 +19,19 @@ GS = "/home/user/AI-SDR/market-research/cover-tracker.gs"
 INK, INK2, INK3 = colors.HexColor("#131822"), colors.HexColor("#4E5969"), colors.HexColor("#8A94A6")
 RULE, HAIR = colors.HexColor("#C9D3E0"), colors.HexColor("#E8EDF4")
 
+# quantity colour scale: buy deep / moderate / minimal
+TIERS = [
+    (20, colors.HexColor("#DCEFE4"), colors.HexColor("#14624A"), "20 and over"),
+    (10, colors.HexColor("#FBF0CE"), colors.HexColor("#7A5A05"), "10 to 19"),
+    (0,  colors.HexColor("#F9DFDC"), colors.HexColor("#9B3126"), "under 10"),
+]
+
+def tier(qty):
+    for floor, bg, fg, _ in TIERS:
+        if qty >= floor:
+            return bg, fg
+    return None, None
+
 # ---------------------------------------------------------------- price bands
 
 PRICE = {}
@@ -146,6 +159,10 @@ famq_st = ParagraphStyle("famq", fontName="Courier", fontSize=5.7, leading=7.4, 
 model_st = ParagraphStyle("m", fontName="Helvetica", fontSize=7, leading=8.2, textColor=INK)
 price_st = ParagraphStyle("p", fontName="Courier", fontSize=6.6, leading=8.2, textColor=INK2, alignment=2)
 qty_st = ParagraphStyle("q", fontName="Courier-Bold", fontSize=7.2, leading=8.2, textColor=INK, alignment=2)
+QTY_ST = {fg.hexval(): ParagraphStyle("q" + fg.hexval(), parent=qty_st, textColor=fg)
+          for _, _, fg, _ in TIERS}
+legend_st = ParagraphStyle("lg", fontName="Courier-Bold", fontSize=5.8, leading=8,
+                           textColor=INK2, alignment=1)
 foot_st = ParagraphStyle("f", fontName="Helvetica", fontSize=6.4, leading=8.6, textColor=INK3)
 
 COLW = [50 * mm, 18.5 * mm, 15 * mm]
@@ -192,9 +209,11 @@ def build_column(groups):
                     st.append(("LINEABOVE", (0, r), (-1, r), 0.3, HAIR))
                 r += 1
             for i, (model, qty) in enumerate(fam["members"]):
+                bg, fg = tier(qty)
                 rows.append([Paragraph(model, model_st),
                              Paragraph(PRICE[model], price_st),
-                             Paragraph(str(qty), qty_st)])
+                             Paragraph(str(qty), QTY_ST[fg.hexval()])])
+                st.append(("BACKGROUND", (2, r), (2, r), bg))
                 st.append(("LEFTPADDING", (0, r), (0, r), 10 if show_family else 6))
                 if i < len(fam["members"]) - 1:
                     st.append(("LINEBELOW", (0, r), (-1, r), 0.3, HAIR))
@@ -227,6 +246,15 @@ outer.setStyle(TableStyle([
     ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
 ]))
 
+legend_cells = [Paragraph("BUY " + label.upper(), legend_st) for _, _, _, label in TIERS]
+legend = Table([legend_cells], colWidths=[30 * mm] * 3, hAlign="LEFT")
+legend.setStyle(TableStyle(
+    [("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+     ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+     ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)] +
+    [("BACKGROUND", (i, 0), (i, 0), bg) for i, (_, bg, _, _) in enumerate(TIERS)] +
+    [("TEXTCOLOR", (i, 0), (i, 0), fg) for i, (_, _, fg, _) in enumerate(TIERS)]))
+
 W = sum(COLW) * 2 + GUTTER
 hr = Table([[""]], colWidths=[W], rowHeights=[1.6])
 hr.setStyle(TableStyle([
@@ -252,7 +280,9 @@ story = [
               "initial inventory. Models are grouped into series and run in number order inside "
               "each series, so related models stay together while you filter on the supplier site."
               % (NMODELS, len(GROUPS), TOTAL), sub_st),
-    Spacer(1, 6),
+    Spacer(1, 4),
+    legend,
+    Spacer(1, 5),
     outer,
     Spacer(1, 5),
     Paragraph("Quantities are allocated from local sales share, then split across the individual "
