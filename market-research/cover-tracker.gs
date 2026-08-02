@@ -1,6 +1,10 @@
 /**
  * Phone Cover Order Tracker — Seoni / Jabalpur
- * Initial inventory target: 1,100 covers across 74 models.
+ * Initial inventory target: 1,100 covers across 74 phone models.
+ *
+ * Each row tracks two separate things for one phone model:
+ *   COVERS ORDERED — how many cover units you have bought      (vs a MAX)
+ *   COVER DESIGNS  — how many different designs you bought for it
  *
  * SETUP
  *   1. Open a blank Google Sheet.
@@ -9,17 +13,22 @@
  *   4. Return to the sheet and reload once so the "Tracker" menu appears.
  *
  * USE
- *   Tick the "+1" box    -> adds 1 to DONE, the box clears itself.
- *   Type a number in ADD -> adds that many, then clears.
- *                           Negative subtracts, e.g. -3 to correct an entry.
- *   Tracker menu         -> hide finished models, reset counts, rebuild.
+ *   Tick a "+" box  -> adds 1 to that counter, the box clears itself.
+ *   Tick a "−" box  -> takes 1 off, never below zero.
+ *   Bulk entry      -> type a number straight into QTY or the designs column.
+ *   Tracker menu    -> hide finished models, reset counts, rebuild.
  */
 
 var SHEET_NAME = 'Cover Tracker';
 var TARGET = 1100;
 
-var COL = { MODEL: 1, MAX: 2, DONE: 3, LEFT: 4, BAR: 5, PLUS: 6, ADD: 7, FLAG: 8 };
-var FIRST_DATA_ROW = 6;
+var COL = {
+  MODEL: 1, MAX: 2, QTY: 3, QMINUS: 4, QPLUS: 5, LEFT: 6, BAR: 7,
+  DSGN: 8, DMINUS: 9, DPLUS: 10, FLAG: 11
+};
+var FIRST_DATA_ROW = 7;
+var HEAD_GROUP_ROW = 5;
+var HEAD_COL_ROW = 6;
 
 /* palette */
 var INK      = '#131822';
@@ -32,6 +41,10 @@ var OK_FG    = '#1B6553';
 var OK_BG    = '#E0EFEA';
 var WARN_FG  = '#A84A15';
 var WARN_BG  = '#F7EADF';
+var PLUS_BG  = '#EAF4EF';
+var MINUS_BG = '#FBF0E8';
+var DSGN_BG  = '#F6F4FB';
+var DSGN_FG  = '#5B3E86';
 
 /* fonts available to Google Sheets */
 var F_DISPLAY = 'Oswald';
@@ -39,7 +52,7 @@ var F_BODY    = 'Roboto';
 var F_DATA    = 'Roboto Mono';
 
 /**
- * [brand, accent, tint, [[model, max], ...]]
+ * [brand, accent, tint, [[model, max covers], ...]]
  * Quantities allocated from local sales share; they sum to exactly 1,100.
  */
 var DATA = [
@@ -93,13 +106,24 @@ var DATA = [
   ]]
 ];
 
-/* ------------------------------------------------------------------ build */
+/**
+ * Suggested spread of distinct designs for a given cover quantity.
+ * Shown as a cell note so it costs no column width.
+ */
+function suggestDesigns(max) {
+  if (max <= 6) return '2-3';
+  if (max <= 12) return '3-4';
+  if (max <= 20) return '4-6';
+  if (max <= 30) return '5-7';
+  return '6-9';
+}
 
 function barFormula(row) {
-  return '=IFERROR(REPT("' + '█' + '",ROUND(MIN(C' + row + '/B' + row +
-         ',1)*8))&REPT("' + '░' + '",8-ROUND(MIN(C' + row + '/B' + row +
-         ',1)*8)),"")';
+  return '=IFERROR(REPT("█",ROUND(MIN(C' + row + '/B' + row + ',1)*6))' +
+         '&REPT("░",6-ROUND(MIN(C' + row + '/B' + row + ',1)*6)),"")';
 }
+
+/* ------------------------------------------------------------------ build */
 
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -108,7 +132,7 @@ function setup() {
   var sh = ss.insertSheet(SHEET_NAME, 0);
   sh.setHiddenGridlines(true);
 
-  /* ---- body rows ---- */
+  /* ---- body ---- */
   var rows = [], brands = [], dataRows = [], r = FIRST_DATA_ROW;
 
   for (var b = 0; b < DATA.length; b++) {
@@ -118,77 +142,105 @@ function setup() {
     rows.push([DATA[b][0],
                '=SUM(B' + start + ':B' + end + ')',
                '=SUM(C' + start + ':C' + end + ')',
+               '', '',
                '=B' + r + '-C' + r,
-               barFormula(r), '', '']);
+               barFormula(r),
+               '=SUM(H' + start + ':H' + end + ')',
+               '', '']);
     brands.push({ row: r, accent: DATA[b][1], tint: DATA[b][2] });
     r++;
 
     for (var m = 0; m < models.length; m++) {
-      rows.push([models[m][0], models[m][1], 0,
-                 '=B' + r + '-C' + r, barFormula(r), false, '']);
-      dataRows.push(r);
+      rows.push([models[m][0], models[m][1], 0, false, false,
+                 '=B' + r + '-C' + r, barFormula(r), 0, false, false]);
+      dataRows.push({ row: r, max: models[m][1] });
       r++;
     }
   }
   var lastRow = r - 1;
-  sh.getRange(FIRST_DATA_ROW, 1, rows.length, 7).setValues(rows);
+  sh.getRange(FIRST_DATA_ROW, 1, rows.length, 10).setValues(rows);
 
-  var totalDone = brands.map(function (x) { return 'C' + x.row; }).join('+');
+  var sumQty = brands.map(function (x) { return 'C' + x.row; }).join('+');
+  var sumDsgn = brands.map(function (x) { return 'H' + x.row; }).join('+');
 
   /* ---- masthead ---- */
-  sh.getRange('A1:G1').merge()
-    .setValue('COVER ORDER TRACKER')
+  sh.getRange('A1:J1').merge()
+    .setValue('  COVER ORDER TRACKER')
     .setFontFamily(F_DISPLAY).setFontSize(14).setFontColor('#FFFFFF')
-    .setBackground(INK).setVerticalAlignment('middle')
-    .setHorizontalAlignment('left');
-  sh.getRange('A1').setValue('  COVER ORDER TRACKER');
+    .setBackground(INK).setVerticalAlignment('middle');
 
-  sh.getRange('A2:D2').merge()
-    .setFormula('="ORDERED   "&TEXT(' + totalDone + ',"0")&"  /  ' + TARGET + '"')
+  sh.getRange('A2:F2').merge()
+    .setFormula('="ORDERED   "&TEXT(' + sumQty + ',"0")&"  /  ' + TARGET + '"')
     .setFontFamily(F_DATA).setFontSize(11).setFontColor(INK)
-    .setVerticalAlignment('middle');
-  sh.getRange('A2').setHorizontalAlignment('left');
+    .setVerticalAlignment('middle').setHorizontalAlignment('left');
 
-  sh.getRange('E2:G2').merge()
-    .setFormula('="LEFT  "&TEXT(' + TARGET + '-(' + totalDone + '),"0")')
+  sh.getRange('G2:J2').merge()
+    .setFormula('="LEFT  "&TEXT(' + TARGET + '-(' + sumQty + '),"0")')
     .setFontFamily(F_DATA).setFontSize(11).setFontColor(WARN_FG)
     .setHorizontalAlignment('right').setVerticalAlignment('middle');
 
-  sh.getRange('A2:G2').setBackground('#F4F6FA');
-
-  sh.getRange('A3:G3').merge()
-    .setFormula('=REPT("' + '█' + '",ROUND((' + totalDone + ')/' + TARGET +
-                '*34))&REPT("' + '░' + '",34-ROUND((' + totalDone + ')/' +
-                TARGET + '*34))&"   "&TEXT((' + totalDone + ')/' + TARGET +
-                ',"0%")')
+  sh.getRange('A3:F3').merge()
+    .setFormula('=REPT("█",ROUND((' + sumQty + ')/' + TARGET + '*22))' +
+                '&REPT("░",22-ROUND((' + sumQty + ')/' + TARGET + '*22))' +
+                '&"  "&TEXT((' + sumQty + ')/' + TARGET + ',"0%")')
     .setFontFamily(F_DATA).setFontSize(9).setFontColor(OK_FG)
-    .setBackground('#F4F6FA').setVerticalAlignment('middle');
+    .setVerticalAlignment('middle').setHorizontalAlignment('left');
 
-  sh.getRange('A4:G4').setBackground(PAPER);
+  sh.getRange('G3:J3').merge()
+    .setFormula('="DESIGNS  "&TEXT(' + sumDsgn + ',"0")')
+    .setFontFamily(F_DATA).setFontSize(9).setFontColor(DSGN_FG)
+    .setHorizontalAlignment('right').setVerticalAlignment('middle');
 
-  /* ---- column headers ---- */
-  sh.getRange(5, 1, 1, 7)
-    .setValues([['MODEL', 'MAX', 'DONE', 'LEFT', 'PROGRESS', '+1', 'ADD']])
+  sh.getRange('A2:J3').setBackground('#F4F6FA');
+  sh.getRange('A4:J4').setBackground(PAPER);
+
+  /* ---- two-tier header ---- */
+  sh.getRange(HEAD_GROUP_ROW, COL.MAX, 1, 6).merge()
+    .setValue('COVERS ORDERED')
+    .setBackground('#EDF1F7').setFontColor(INK2);
+  sh.getRange(HEAD_GROUP_ROW, COL.DSGN, 1, 3).merge()
+    .setValue('COVER DESIGNS')
+    .setBackground(DSGN_BG).setFontColor(DSGN_FG);
+  sh.getRange(HEAD_GROUP_ROW, 1, 1, 10)
+    .setFontFamily(F_DATA).setFontSize(7).setFontWeight('bold')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange(HEAD_GROUP_ROW, COL.MODEL).setBackground(PAPER);
+
+  sh.getRange(HEAD_COL_ROW, 1, 1, 10)
+    .setValues([['MODEL', 'MAX', 'QTY', '−', '+', 'LEFT', 'PROGRESS',
+                 'N', '−', '+']])
     .setFontFamily(F_DATA).setFontSize(7).setFontColor(INK3)
     .setBackground(PAPER)
     .setBorder(null, null, true, null, null, null, RULE,
                SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
-  sh.getRange(5, 2, 1, 6).setHorizontalAlignment('center');
+  sh.getRange(HEAD_COL_ROW, 2, 1, 9).setHorizontalAlignment('center');
+  sh.getRange(HEAD_COL_ROW, COL.QMINUS).setFontColor(WARN_FG).setFontWeight('bold');
+  sh.getRange(HEAD_COL_ROW, COL.QPLUS).setFontColor(OK_FG).setFontWeight('bold');
+  sh.getRange(HEAD_COL_ROW, COL.DMINUS).setFontColor(WARN_FG).setFontWeight('bold');
+  sh.getRange(HEAD_COL_ROW, COL.DPLUS).setFontColor(OK_FG).setFontWeight('bold');
 
   /* ---- type ---- */
   sh.getRange(FIRST_DATA_ROW, 1, rows.length, 1)
     .setFontFamily(F_BODY).setFontSize(9).setFontColor(INK);
-  sh.getRange(FIRST_DATA_ROW, 2, rows.length, 6)
+  sh.getRange(FIRST_DATA_ROW, 2, rows.length, 9)
     .setFontFamily(F_DATA).setFontSize(9).setHorizontalAlignment('center');
   sh.getRange(FIRST_DATA_ROW, COL.BAR, rows.length, 1)
     .setFontSize(8).setFontColor('#9AA6B6').setHorizontalAlignment('left');
-  sh.getRange(FIRST_DATA_ROW, COL.LEFT, rows.length, 1).setFontColor(INK2);
   sh.getRange(FIRST_DATA_ROW, COL.MAX, rows.length, 1).setFontColor(INK3);
+  sh.getRange(FIRST_DATA_ROW, COL.LEFT, rows.length, 1).setFontColor(INK2);
+  sh.getRange(FIRST_DATA_ROW, COL.DSGN, rows.length, 1)
+    .setFontColor(DSGN_FG).setBackground(DSGN_BG);
+
+  /* ---- button column tints ---- */
+  sh.getRange(FIRST_DATA_ROW, COL.QMINUS, rows.length, 1).setBackground(MINUS_BG);
+  sh.getRange(FIRST_DATA_ROW, COL.QPLUS, rows.length, 1).setBackground(PLUS_BG);
+  sh.getRange(FIRST_DATA_ROW, COL.DMINUS, rows.length, 1).setBackground(MINUS_BG);
+  sh.getRange(FIRST_DATA_ROW, COL.DPLUS, rows.length, 1).setBackground(PLUS_BG);
 
   /* ---- brand bands ---- */
   for (var i = 0; i < brands.length; i++) {
     var br = brands[i].row;
-    sh.getRange(br, 1, 1, 7)
+    sh.getRange(br, 1, 1, 10)
       .setBackground(brands[i].tint)
       .setBorder(true, null, true, null, null, null, RULE,
                  SpreadsheetApp.BorderStyle.SOLID);
@@ -196,57 +248,72 @@ function setup() {
       .setFontFamily(F_DISPLAY).setFontSize(10).setFontColor(INK)
       .setBorder(null, true, null, null, null, null, brands[i].accent,
                  SpreadsheetApp.BorderStyle.SOLID_THICK);
-    sh.getRange(br, 2, 1, 3).setFontColor(INK).setFontWeight('bold');
+    sh.getRange(br, COL.MAX, 1, 2).setFontColor(INK).setFontWeight('bold');
+    sh.getRange(br, COL.LEFT).setFontColor(INK).setFontWeight('bold');
+    sh.getRange(br, COL.DSGN).setFontColor(DSGN_FG).setFontWeight('bold');
     sh.getRange(br, COL.BAR).setFontColor(brands[i].accent);
-    sh.getRange(br, COL.PLUS, 1, 2).setBackground(brands[i].tint);
   }
 
   /* ---- controls ---- */
   for (var j = 0; j < dataRows.length; j++) {
-    sh.getRange(dataRows[j], COL.PLUS).insertCheckboxes();
-    sh.getRange(dataRows[j], COL.FLAG).setValue('D');
+    var dr = dataRows[j].row;
+    sh.getRange(dr, COL.QMINUS).insertCheckboxes();
+    sh.getRange(dr, COL.QPLUS).insertCheckboxes();
+    sh.getRange(dr, COL.DMINUS).insertCheckboxes();
+    sh.getRange(dr, COL.DPLUS).insertCheckboxes();
+    sh.getRange(dr, COL.FLAG).setValue('D');
+    sh.getRange(dr, COL.DSGN)
+      .setNote('Different cover designs bought for this phone.\n' +
+               'Suggested spread: ' + suggestDesigns(dataRows[j].max) +
+               ' designs across ' + dataRows[j].max + ' covers.');
   }
-  sh.getRange(FIRST_DATA_ROW, COL.ADD, rows.length, 1).setBackground('#FBFCFE');
   sh.hideColumns(COL.FLAG);
 
-  /* ---- state colours on DONE ---- */
-  var doneRange = sh.getRange(FIRST_DATA_ROW, COL.DONE, rows.length, 1);
+  /* ---- state colours on QTY ---- */
+  var qtyRange = sh.getRange(FIRST_DATA_ROW, COL.QTY, rows.length, 1);
   var over = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=AND($H' + FIRST_DATA_ROW + '="D",$C' +
+    .whenFormulaSatisfied('=AND($K' + FIRST_DATA_ROW + '="D",$C' +
       FIRST_DATA_ROW + '>$B' + FIRST_DATA_ROW + ')')
     .setBackground(WARN_BG).setFontColor(WARN_FG).setBold(true)
-    .setRanges([doneRange]).build();
+    .setRanges([qtyRange]).build();
   var done = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=AND($H' + FIRST_DATA_ROW + '="D",$C' +
+    .whenFormulaSatisfied('=AND($K' + FIRST_DATA_ROW + '="D",$C' +
       FIRST_DATA_ROW + '>=$B' + FIRST_DATA_ROW + ',$C' + FIRST_DATA_ROW + '>0)')
     .setBackground(OK_BG).setFontColor(OK_FG).setBold(true)
-    .setRanges([doneRange]).build();
+    .setRanges([qtyRange]).build();
   sh.setConditionalFormatRules([over, done]);
 
   /* ---- hairlines ---- */
-  sh.getRange(FIRST_DATA_ROW, 1, rows.length, 7)
+  sh.getRange(FIRST_DATA_ROW, 1, rows.length, 10)
     .setBorder(null, null, null, null, null, true, HAIRLINE,
+               SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange(FIRST_DATA_ROW, COL.DSGN, rows.length, 1)
+    .setBorder(null, true, null, null, null, null, RULE,
                SpreadsheetApp.BorderStyle.SOLID);
 
   /* ---- narrow split-screen geometry ---- */
-  sh.setColumnWidth(COL.MODEL, 158);
-  sh.setColumnWidth(COL.MAX, 36);
-  sh.setColumnWidth(COL.DONE, 44);
-  sh.setColumnWidth(COL.LEFT, 38);
-  sh.setColumnWidth(COL.BAR, 62);
-  sh.setColumnWidth(COL.PLUS, 30);
-  sh.setColumnWidth(COL.ADD, 38);
+  sh.setColumnWidth(COL.MODEL, 126);
+  sh.setColumnWidth(COL.MAX, 28);
+  sh.setColumnWidth(COL.QTY, 34);
+  sh.setColumnWidth(COL.QMINUS, 24);
+  sh.setColumnWidth(COL.QPLUS, 24);
+  sh.setColumnWidth(COL.LEFT, 32);
+  sh.setColumnWidth(COL.BAR, 44);
+  sh.setColumnWidth(COL.DSGN, 30);
+  sh.setColumnWidth(COL.DMINUS, 24);
+  sh.setColumnWidth(COL.DPLUS, 24);
   sh.setRowHeight(1, 32);
   sh.setRowHeight(2, 26);
   sh.setRowHeight(3, 20);
   sh.setRowHeight(4, 6);
-  sh.setRowHeight(5, 18);
+  sh.setRowHeight(HEAD_GROUP_ROW, 16);
+  sh.setRowHeight(HEAD_COL_ROW, 16);
   for (var k = FIRST_DATA_ROW; k <= lastRow; k++) sh.setRowHeight(k, 21);
 
-  sh.setFrozenRows(5);
+  sh.setFrozenRows(HEAD_COL_ROW);
 
   var maxCols = sh.getMaxColumns();
-  if (maxCols > 8) sh.deleteColumns(9, maxCols - 8);
+  if (maxCols > COL.FLAG) sh.deleteColumns(COL.FLAG + 1, maxCols - COL.FLAG);
   var maxRows = sh.getMaxRows();
   if (maxRows > lastRow) sh.deleteRows(lastRow + 1, maxRows - lastRow);
 
@@ -276,23 +343,17 @@ function onEdit(e) {
 
   var row = e.range.getRow(), col = e.range.getColumn();
   if (row < FIRST_DATA_ROW) return;
-  if (col !== COL.PLUS && col !== COL.ADD) return;
+  if (col !== COL.QMINUS && col !== COL.QPLUS &&
+      col !== COL.DMINUS && col !== COL.DPLUS) return;
   if (sh.getRange(row, COL.FLAG).getValue() !== 'D') return;
+  if (e.range.getValue() !== true) return;
 
-  var step;
-  if (col === COL.PLUS) {
-    if (e.range.getValue() !== true) return;
-    step = 1;
-    e.range.setValue(false);
-  } else {
-    var typed = e.range.getValue();
-    if (typed === '' || typed === null) return;
-    step = Number(typed);
-    e.range.clearContent();
-    if (!step || isNaN(step)) return;
-  }
+  e.range.setValue(false);
 
-  var cell = sh.getRange(row, COL.DONE);
+  var target = (col === COL.QMINUS || col === COL.QPLUS) ? COL.QTY : COL.DSGN;
+  var step = (col === COL.QPLUS || col === COL.DPLUS) ? 1 : -1;
+
+  var cell = sh.getRange(row, target);
   var next = Number(cell.getValue()) + step;
   cell.setValue(next < 0 ? 0 : next);
 }
@@ -306,7 +367,7 @@ function hideDone() {
   for (var i = 0; i < vals.length; i++) {
     if (vals[i][COL.FLAG - 1] !== 'D') continue;
     var max = Number(vals[i][COL.MAX - 1]);
-    if (max > 0 && Number(vals[i][COL.DONE - 1]) >= max) {
+    if (max > 0 && Number(vals[i][COL.QTY - 1]) >= max) {
       sh.hideRows(FIRST_DATA_ROW + i);
     }
   }
@@ -322,11 +383,13 @@ function resetAll() {
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
   if (!sh) return;
   var ui = SpreadsheetApp.getUi();
-  if (ui.alert('Reset every model count back to 0?', ui.ButtonSet.YES_NO) !==
-      ui.Button.YES) return;
+  if (ui.alert('Reset every count — covers and designs — back to 0?',
+               ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   var n = sh.getLastRow() - FIRST_DATA_ROW + 1;
   var flags = sh.getRange(FIRST_DATA_ROW, COL.FLAG, n, 1).getValues();
   for (var i = 0; i < flags.length; i++) {
-    if (flags[i][0] === 'D') sh.getRange(FIRST_DATA_ROW + i, COL.DONE).setValue(0);
+    if (flags[i][0] !== 'D') continue;
+    sh.getRange(FIRST_DATA_ROW + i, COL.QTY).setValue(0);
+    sh.getRange(FIRST_DATA_ROW + i, COL.DSGN).setValue(0);
   }
 }
